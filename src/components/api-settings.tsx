@@ -75,6 +75,8 @@ export function ApiSettings({ onKeyValid }: ApiSettingsProps) {
         }
     };
 
+    const isValidating = status === 'validating';
+
     return (
         <div className="p-4 glass rounded-2xl border border-white/5 space-y-4">
             <div className="flex items-center justify-between">
@@ -117,10 +119,10 @@ export function ApiSettings({ onKeyValid }: ApiSettingsProps) {
                     <Button
                         className="w-full"
                         onClick={() => handleValidateUserKey()}
-                        disabled={status === 'validating' || !apiKey}
+                        disabled={isValidating || !apiKey}
                         variant="secondary"
                     >
-                        {status === 'validating' ? (
+                        {isValidating ? (
                             <Loader2 className="w-4 h-4 animate-spin mr-2" />
                         ) : (
                             <ShieldCheck className="w-4 h-4 mr-2" />
@@ -147,10 +149,10 @@ export function ApiSettings({ onKeyValid }: ApiSettingsProps) {
                     <Button
                         className="w-full"
                         onClick={() => handleValidateUserKey()}
-                        disabled={status === 'validating' || !apiKey}
+                        disabled={isValidating || !apiKey}
                         variant={status === 'live' ? 'secondary' : 'primary'}
                     >
-                        {status === 'validating' ? (
+                        {isValidating ? (
                             <Loader2 className="w-4 h-4 animate-spin mr-2" />
                         ) : (
                             <ShieldCheck className="w-4 h-4 mr-2" />
@@ -160,7 +162,7 @@ export function ApiSettings({ onKeyValid }: ApiSettingsProps) {
                     <Button
                         className="w-full"
                         onClick={handleUseServerKey}
-                        disabled={status === 'validating'}
+                        disabled={isValidating}
                         variant="secondary"
                     >
                         <Server className="w-4 h-4 mr-2" />
